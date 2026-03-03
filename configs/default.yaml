@@ -1,0 +1,62 @@
+# Default configuration for audio deepfake detection
+
+# Model configuration
+model:
+  name: "cnn_baseline"
+  input_shape: [128, 128, 1]
+  num_classes: 2
+  dropout_rate: 0.5
+
+# Data configuration
+data:
+  sample_rate: 16000
+  n_mels: 128
+  hop_length: 512
+  n_fft: 2048
+  max_duration: 10.0
+  feature_type: "mel_spectrogram"
+
+# Training configuration
+training:
+  batch_size: 32
+  max_epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adam"
+  scheduler: "plateau"
+  patience: 10
+  min_delta: 0.001
+  grad_clip: 1.0
+  log_interval: 10
+
+# Loss configuration
+loss:
+  type: "cross_entropy"
+  focal_alpha: 1.0
+  focal_gamma: 2.0
+  label_smoothing: 0.1
+
+# Data augmentation
+augmentation:
+  noise_factor: 0.005
+  time_shift_factor: 0.2
+  pitch_shift_steps: 2
+  speed_change_factor: 1.1
+
+# Evaluation configuration
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1_score", "roc_auc", "eer"]
+  save_predictions: true
+  save_embeddings: false
+
+# Logging configuration
+logging:
+  level: "INFO"
+  log_to_file: true
+  log_file: "logs/training.log"
+
+# Device configuration
+device:
+  use_cuda: true
+  use_mps: true
+  fallback_to_cpu: true

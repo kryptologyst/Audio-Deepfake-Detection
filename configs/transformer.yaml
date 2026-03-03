@@ -1,0 +1,59 @@
+# Transformer-based model configuration
+
+# Model configuration
+model:
+  name: "transformer"
+  input_dim: 128
+  d_model: 256
+  nhead: 8
+  num_layers: 6
+  num_classes: 2
+  dropout_rate: 0.1
+  max_length: 1000
+
+# Data configuration
+data:
+  sample_rate: 16000
+  n_mels: 128
+  hop_length: 512
+  n_fft: 2048
+  max_duration: 10.0
+  feature_type: "mel_spectrogram"
+
+# Training configuration
+training:
+  batch_size: 16
+  max_epochs: 150
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  patience: 15
+  min_delta: 0.001
+  grad_clip: 1.0
+  log_interval: 10
+
+# Loss configuration
+loss:
+  type: "focal"
+  focal_alpha: 1.0
+  focal_gamma: 2.0
+
+# Data augmentation
+augmentation:
+  noise_factor: 0.003
+  time_shift_factor: 0.15
+  pitch_shift_steps: 1
+  speed_change_factor: 1.05
+
+# Evaluation configuration
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1_score", "roc_auc", "eer"]
+  save_predictions: true
+  save_embeddings: true
+
+# Logging configuration
+logging:
+  level: "INFO"
+  log_to_file: true
+  log_file: "logs/transformer_training.log"
